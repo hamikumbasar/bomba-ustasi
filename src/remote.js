@@ -1,4 +1,4 @@
-// Bomba Ustası — telefon kumandaları, ekran (oyun) tarafı.
+// Dinamit Patlatma — telefon kumandaları, ekran (oyun) tarafı.
 //
 // "Telefonla oyna" (K) bir QR kod gösterir; her telefon kumanda.html'i açıp
 // WebRTC ile doğrudan bu sayfaya bağlanır. Eşleştirmeyi PeerJS'in ücretsiz

@@ -1,4 +1,4 @@
-// Bomba Ustası — 50 bölüm. Otomatik üretildi: python3 tools/bolumler.py
+// Dinamit Patlatma — 50 bölüm. Otomatik üretildi: python3 tools/bolumler.py
 // (elle değiştirme; desenler ve ayarlar betikte)
 window.BU_WORLDS = [{"name": "İnşaat", "enemies": ["bocek", "toz", "kostebek"]}, {"name": "Liman", "enemies": ["yengec", "marti", "toz"]}, {"name": "Maden", "enemies": ["yarasa", "kostebek", "bocek"]}, {"name": "Fabrika", "enemies": ["robot", "kivilcim", "toz"]}, {"name": "Gökdelen", "enemies": ["marti", "robot", "kivilcim"]}];
 window.BU_LEVELS = [

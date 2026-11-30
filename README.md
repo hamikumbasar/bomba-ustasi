@@ -1,4 +1,4 @@
-# Bomba Ustası
+# Dinamit Patlatma
 
 *Türkçe | [English](README.en.md)*
 

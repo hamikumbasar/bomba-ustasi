@@ -1,4 +1,4 @@
-// Bomba Ustası — ekranlar, çizim, giriş, ses ve retro ekran.
+// Dinamit Patlatma — ekranlar, çizim, giriş, ses ve retro ekran.
 (function () {
   'use strict';
   const BU = window.BU, S = window.BUS;
@@ -708,8 +708,8 @@ void main() {
   function drawTitle(t) {
     drawBackdrop(t);
     ctx.fillStyle = '#18142c'; ctx.fillRect(0, 0, SW, AY - 4);
-    text('BOMBA', SW / 2, 34, '#e8582a', 24, 'center', '#2a0e08');
-    text('USTASI', SW / 2, 64, '#f2c230', 16, 'center', '#3a2408');
+    text('DİNAMİT', SW / 2, 34, '#e8582a', 24, 'center', '#2a0e08');
+    text('PATLATMA', SW / 2, 64, '#f2c230', 16, 'center', '#3a2408');
     ctx.drawImage(S.player(0, 'down', 0), 34, 62);
     ctx.drawImage(S.bomb(Math.floor(t * 6) % 3), 206, 62);
     const items = MENU_TITLE();

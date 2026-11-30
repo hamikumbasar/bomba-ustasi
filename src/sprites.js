@@ -1,4 +1,4 @@
-// Bomba Ustası — piksel çizimler. Hepsi bu oyuna özgü; 16×16 karolar, bir kez
+// Dinamit Patlatma — piksel çizimler. Hepsi bu oyuna özgü; 16×16 karolar, bir kez
 // çizilip önbelleğe alınır.
 (function () {
   'use strict';

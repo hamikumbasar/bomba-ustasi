@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bomba Ustası — 50 bölümlük haritaları üretir ve src/levels.js'e yazar.
+"""Dinamit Patlatma — 50 bölümlük haritaları üretir ve src/levels.js'e yazar.
 
     python3 tools/bolumler.py
 
@@ -336,7 +336,7 @@ def main():
     out = Path(__file__).resolve().parent.parent / 'src' / 'levels.js'
     body = ',\n'.join('  ' + json.dumps(lv, ensure_ascii=False) for lv in levels)
     out.write_text(
-        '// Bomba Ustası — 50 bölüm. Otomatik üretildi: python3 tools/bolumler.py\n'
+        '// Dinamit Patlatma — 50 bölüm. Otomatik üretildi: python3 tools/bolumler.py\n'
         '// (elle değiştirme; desenler ve ayarlar betikte)\n'
         f'window.BU_WORLDS = {json.dumps(worlds, ensure_ascii=False)};\n'
         f'window.BU_LEVELS = [\n{body}\n];\n', encoding='utf-8')
