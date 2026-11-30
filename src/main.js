@@ -408,46 +408,51 @@
     g.addColorStop(0, S.SKY[w] || '#1a1424'); g.addColorStop(1, '#07050a');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   }
+  // Görünüm denemesi: src/stil-deneme.js yüklüyse yalnız 1-1 bölümü o stille çizilir
+  // (1-2 ile yan yana karşılaştırmak için). Seçilen stil sonra bütün bölümlere uygulanır.
+  const ALT = window.BUS_ALT ? Object.assign(Object.create(S), window.BUS_ALT) : null;
+  const sakin = (G) => !!ALT && !!G && G.mode === 'story' && G.stage === 1;
   function drawArena(G, t) {
+    const SP = sakin(G) ? ALT : S;
     const w = G.world || 1, T = L.T;
     for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
       const i = idx(x, y), v = G.grid[i], X = sx(x), Y = sy(y);
       if (v === WALL) {
         const edge = x === 0 || y === 0 || x === COLS - 1 || y === ROWS - 1;
         const kind = G.wallKind ? G.wallKind[i] : 1;
-        if (!edge) ctx.drawImage(S.floor((x + y) & 1, w), X, Y, T, T);
-        const img = edge ? S.border(w, w === 2 ? x + y + Math.floor(t * 2) : x * 3 + y) : kind === 1 ? S.pillar(w) : S.extra(w, x + y * 2);
+        if (!edge) ctx.drawImage(SP.floor((x + y) & 1, w), X, Y, T, T);
+        const img = edge ? SP.border(w, w === 2 ? x + y + Math.floor(t * 2) : x * 3 + y) : kind === 1 ? SP.pillar(w) : SP.extra(w, x + y * 2);
         ctx.drawImage(img, X, Y, T, T);
         continue;
       }
-      ctx.drawImage(S.floor((x + y) & 1, w), X, Y, T, T);
+      ctx.drawImage(SP.floor((x + y) & 1, w), X, Y, T, T);
       if (G.warnT && G.warnT[i] > 0 && Math.floor(t * 12) % 2) { ctx.fillStyle = 'rgba(255,60,30,.45)'; ctx.fillRect(X, Y, T, T); }
-      if (y > 0 && G.grid[idx(x, y - 1)] !== FLOOR) ctx.drawImage(S.floorShadow(), X, Y, T, T);
-      if (i === G.door && v === FLOOR) ctx.drawImage(S.door(G.doorOpen, Math.floor(t * 4) % 2), X, Y, T, T);
+      if (y > 0 && G.grid[idx(x, y - 1)] !== FLOOR) ctx.drawImage(SP.floorShadow(), X, Y, T, T);
+      if (i === G.door && v === FLOOR) ctx.drawImage(SP.door(G.doorOpen, Math.floor(t * 4) % 2), X, Y, T, T);
       if (v === FLOOR && G.revealed[i] && G.itemAt[i] >= 0) {
-        const bob = Math.sin(t * 5 + i) * T * 0.04;
-        ctx.drawImage(S.item(ITEMS[G.itemAt[i]], Math.floor(t * 5) % 2), X, Y + bob, T, T);
+        const bob = SP === ALT ? 0 : Math.sin(t * 5 + i) * T * 0.04;
+        ctx.drawImage(SP.item(ITEMS[G.itemAt[i]], Math.floor(t * 5) % 2), X, Y + bob, T, T);
       }
     }
     for (let i = 0; i < BU.N; i++) {
       if (G.grid[i] !== CRATE) continue;
       const c = G.crumble[i], stage = c > 0 ? (c > RULES.crumbleTime / 2 ? 1 : 2) : 0;
-      ctx.drawImage(S.crate(stage, w), sx(i % COLS), sy(Math.floor(i / COLS)), T, T);
+      ctx.drawImage(SP.crate(stage, w), sx(i % COLS), sy(Math.floor(i / COLS)), T, T);
     }
     for (const b of G.bombs) {
       const f = b.t < 0.6 ? Math.floor(b.age * 16) % 3 : Math.floor(b.age * 6) % 3;
-      ctx.drawImage(S.bomb(f), sx(b.x), sy(b.y), T, T);
+      ctx.drawImage(SP.bomb(f), sx(b.x), sy(b.y), T, T);
     }
     for (let i = 0; i < BU.N; i++) {
       if (G.flameT[i] <= 0) continue;
       const ft = G.flameT[i], ph = ft > 0.38 ? 0 : ft > 0.18 ? 1 : 2;
-      ctx.drawImage(S.flame(G.flameMask[i] || 16, ph), sx(i % COLS), sy(Math.floor(i / COLS)), T, T);
+      ctx.drawImage(SP.flame(G.flameMask[i] || 16, ph), sx(i % COLS), sy(Math.floor(i / COLS)), T, T);
     }
     for (const e of G.enemies) {
       if (!e.alive && e.dying <= 0) continue;
       const fr = Math.floor(e.anim * 5) % 2;
       if (!e.alive && e.dying < 0.35 && Math.floor(e.dying * 20) % 2) continue;
-      const img = !e.alive && Math.floor(e.dying * 12) % 2 ? S.enemyFlash(e.kind, fr) : S.enemy(e.kind, fr);
+      const img = !e.alive && Math.floor(e.dying * 12) % 2 ? SP.enemyFlash(e.kind, fr) : SP.enemy(e.kind, fr);
       ctx.drawImage(img, sx(e.x), sy(e.y), T, T);
     }
     const B = G.boss;
@@ -457,7 +462,7 @@
       const flash = (B.inv > 0 && Math.floor(B.inv * 14) % 2) || (!B.alive && Math.floor(B.dying * 10) % 2);
       if (B.alive || B.dying > 0.25 || Math.floor(B.dying * 20) % 2) {
         const j = B.alive ? 0 : (Math.random() - 0.5) * T * 0.15;
-        ctx.drawImage(flash ? S.bossFlash(B.kind, fr) : S.boss(B.kind, fr), X + j, Y, T * 2, T * 2);
+        ctx.drawImage(flash ? SP.bossFlash(B.kind, fr) : SP.boss(B.kind, fr), X + j, Y, T * 2, T * 2);
       }
     }
     const ps = G.players.slice().sort((a, b) => a.y - b.y);
@@ -469,13 +474,13 @@
         const k = p.dying / RULES.deathTime;
         if (k < 0.3 && Math.floor(p.dying * 20) % 2) continue;
         ctx.save(); ctx.translate(X + T / 2, Y + T); ctx.rotate((1 - k) * 0.5); ctx.scale(1, 0.6 + k * 0.4);
-        ctx.drawImage(Math.floor(p.dying * 14) % 2 ? S.playerFlash(p.id, p.dir, 0) : S.player(p.id, 'down', 0), -T / 2, -T, T, T);
+        ctx.drawImage(Math.floor(p.dying * 14) % 2 ? SP.playerFlash(p.id, p.dir, 0) : SP.player(p.id, 'down', 0), -T / 2, -T, T, T);
         ctx.restore();
         continue;
       }
       if (p.inv > 0 && Math.floor(p.inv * 12) % 2) continue;
       if (p.helmet) { ctx.fillStyle = 'rgba(255,230,120,.28)'; ctx.beginPath(); ctx.arc(X + T / 2, Y + T * 0.55, T * 0.62, 0, Math.PI * 2); ctx.fill(); }
-      ctx.drawImage(S.player(p.id, p.dir, fr), X, Y, T, T);
+      ctx.drawImage(SP.player(p.id, p.dir, fr), X, Y, T, T);
     }
     for (const f of app.fx) text(f.text, sx(f.x) + T / 2, sy(f.y) + T * 0.2 - (1 - f.t) * T * 0.7, '#fff4c0', T * 0.42, 'center');
   }
@@ -569,9 +574,9 @@
 
   function drawGame(t) {
     const G = app.G;
-    background(G.world || 1);
+    if (sakin(G)) { ctx.fillStyle = ALT.bg || '#202020'; ctx.fillRect(0, 0, W, H); } else background(G.world || 1);
     ctx.save();
-    if (app.shake > 0) ctx.translate((Math.random() - 0.5) * L.T * 0.12, (Math.random() - 0.5) * L.T * 0.12);
+    if (app.shake > 0 && !sakin(G)) ctx.translate((Math.random() - 0.5) * L.T * 0.12, (Math.random() - 0.5) * L.T * 0.12);
     drawArena(G, t);
     ctx.restore();
     hud(G, t);
@@ -671,7 +676,7 @@
   }
   function drawLevels(t) {
     const n = app.levelSel, G = preview(n), T = L.T;
-    background(G.world);
+    if (sakin(G)) { ctx.fillStyle = ALT.bg || '#202020'; ctx.fillRect(0, 0, W, H); } else background(G.world);
     drawArena(G, t);
     const boss = !!G.boss, hb = hudBoxes();
     const chips = (x, y, w) => {
