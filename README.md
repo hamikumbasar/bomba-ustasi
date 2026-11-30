@@ -1,5 +1,7 @@
 # Bomba Ustası
 
+*Türkçe | [English](README.en.md)*
+
 Sakar bir madencinin yer altından kaçışını anlatan, çizgi film tarzında bir dinamit labirent oyunu. Tek başına 50 bölüm ve 5 patron boyunca ilerleyebilir ya da aynı ekranda 4 kişiye kadar kapışabilirsin. Telefonlar kumanda olarak kullanılabilir.
 
 **▶ Oyna:** https://hamikumbasar.github.io/bomba-ustasi/
