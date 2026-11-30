@@ -1,4 +1,4 @@
-// Bomba Ustası — oyun çekirdeği.
+// Dinamit Patlatma — oyun çekirdeği.
 // Çizimden ve girişten bağımsızdır: tarayıcıda window.BU olarak, Node
 // testlerinde vm ile yüklenir. Konumlar karo birimindedir; (x, y) karonun
 // merkezidir, yani tam sayı konum = karonun tam ortası.

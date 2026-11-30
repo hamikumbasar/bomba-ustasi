@@ -1,4 +1,4 @@
-# Bomba Ustası (Blast Master)
+# Dinamit Patlatma (Dynamite Blast)
 
 *[Türkçe](README.md) | English*
 

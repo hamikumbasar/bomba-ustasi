@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0c0a16">
-<title>Bomba Ustası kumanda</title>
+<title>Dinamit Patlatma kumanda</title>
 <style>
   :root { --gece: #0c0a16; --metin: #e8e0cc; --soluk: #9a92ac; --sari: #f2c230; --renk: #9a92ac; }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -62,7 +62,7 @@
 
   <form id="giris" hidden>
     <h1>Telefonu kumanda yap</h1>
-    <p>Bilgisayarda ya da TV'de Bomba Ustası'nı aç, <b>Telefonla oyna</b>'ya bas (K). QR kodu okut ya da 6 karakterlik kodu yaz.</p>
+    <p>Bilgisayarda ya da TV'de Dinamit Patlatma'yı aç, <b>Telefonla oyna</b>'ya bas (K). QR kodu okut ya da 6 karakterlik kodu yaz.</p>
     <input id="kod" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Bağlantı kodu" placeholder="······">
     <button id="baglan" type="submit">Bağlan</button>
   </form>
@@ -85,7 +85,7 @@
 
 <script src="src/vendor/peerjs.min.js"></script>
 <script>
-// Bomba Ustası — telefon kumandası. Ekran tarafı ve mesaj biçimi: src/remote.js
+// Dinamit Patlatma — telefon kumandası. Ekran tarafı ve mesaj biçimi: src/remote.js
 (function () {
   'use strict';
   const PREFIX = 'bombaustasi-';
