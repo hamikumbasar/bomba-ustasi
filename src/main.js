@@ -25,11 +25,13 @@
   let muted = store.get('bu-ses', false);
 
   // ---------- ekran (WebGL, iki geçiş; isteğe bağlı eski TV / VCD efekti) ----------
-  // 1. geçiş 256×240'ta: VCD'nin MPEG-1 görüntüsü gibi renk (chroma) yarım
-  //    çözünürlükte ve sağa taşar, 8×8 bloklar titreşir, renkler bantlanır,
-  //    soluk ve sararmış tonlar, sinyal yansıması (hayalet).
-  // 2. geçiş ekran çözünürlüğünde: tüp eğriliği, yumuşak büyütme, tarama
-  //    çizgileri, satır kayması ve aşağı yürüyen parazit bandı, kumlanma.
+  // Efektler bilerek hafif tutulur: renkler canlı kalır, yazılar okunur.
+  // 1. geçiş 256×240'ta, piksel ızgarasında:
+  //    tüplü TV: komşu piksele çok hafif taşma, renkler olduğu gibi.
+  //    VCD: renk (chroma) yarım çözünürlükte ve hafifçe sağa taşar, ince renk
+  //    bantlanması, çok hafif 8×8 blok titreşimi; renkler biraz yumuşar ama solmaz.
+  // 2. geçiş ekran çözünürlüğünde: hafif tüp eğriliği, yumuşak tarama çizgileri,
+  //    ince RGB maske, hafif kenar kararması; VCD'de ayrıca nadir parazit bandı.
   const COMMON = `
 #ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
@@ -51,27 +53,21 @@ void main() {
   vec3 c0 = S(c);
   if (uMode < 0.5) { gl_FragColor = vec4(c0, 1.0); return; }
   if (uMode < 1.5) {
-    vec3 col = mix(c0, S(c - vec2(1.0, 0.0)), 0.22);
-    col = mix(vec3(luma(col)), col, 0.8);
-    gl_FragColor = vec4(col * vec3(0.94, 0.9, 0.8) + vec3(0.05, 0.04, 0.03), 1.0);
+    vec3 col = mix(c0, S(c - vec2(1.0, 0.0)), 0.1);
+    gl_FragColor = vec4(col, 1.0);
     return;
   }
-  float y = luma(c0) * 0.6 + (luma(S(c - vec2(1.0, 0.0))) + luma(S(c + vec2(1.0, 0.0)))) * 0.2;
-  y += (luma(S(c - vec2(4.0, 0.0))) - 0.35) * 0.08;
+  float y = luma(c0) * 0.8 + (luma(S(c - vec2(1.0, 0.0))) + luma(S(c + vec2(1.0, 0.0)))) * 0.1;
   vec2 cc = floor(c / 2.0) * 2.0, ch = vec2(0.0);
-  for (int i = -3; i <= 1; i++) {
-    ch += chroma(S(cc + vec2(float(i), 0.0)));
-    ch += chroma(S(cc + vec2(float(i), 1.0)));
-  }
-  ch /= 10.0;
+  for (int i = -2; i <= 1; i++) ch += chroma(S(cc + vec2(float(i), 0.0)));
+  ch /= 4.0;
   vec2 blk = floor(c / 8.0);
-  float tq = floor(uTime * 7.0);
-  y += (h(blk + tq) - 0.5) * 0.04;
-  ch += (vec2(h(blk + tq + 3.1), h(blk + tq + 7.7)) - 0.5) * 0.035;
-  y = 0.075 + y * 0.82;
-  ch = ch * 0.6 + vec2(-0.03, 0.014);
-  y = floor(y * 34.0 + 0.5) / 34.0;
-  ch = floor(ch * 18.0 + 0.5) / 18.0;
+  float tq = floor(uTime * 6.0);
+  y += (h(blk + tq) - 0.5) * 0.012;
+  y = 0.02 + y * 0.96;
+  ch *= 0.9;
+  y = floor(y * 64.0 + 0.5) / 64.0;
+  ch = floor(ch * 40.0 + 0.5) / 40.0;
   gl_FragColor = vec4(clamp(fromYC(y, ch), 0.0, 1.0), 1.0);
 }`;
   const FS2 = COMMON + `
@@ -81,24 +77,33 @@ void main() {
   if (uMode < 0.5) { gl_FragColor = vec4(texture2D(uImg, (floor(f * uView) + 0.5) / uView).rgb, 1.0); return; }
   float vcd = step(1.5, uMode);
   vec2 q = f - 0.5;
-  q *= 1.0 + dot(q, q) * (0.06 + 0.06 * vcd);
+  q *= 1.0 + dot(q, q) * 0.035;
   vec2 g = q + 0.5;
   if (g.x < 0.0 || g.x > 1.0 || g.y < 0.0 || g.y > 1.0) { gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0); return; }
-  float row = floor(g.y * uView.y);
-  float band = fract(uTime * 0.07);
-  float near = 1.0 - smoothstep(0.0, 0.035, abs(g.y - band));
-  g.x += vcd * ((h(vec2(row, floor(uTime * 20.0))) - 0.5) * 0.002 + near * (h(vec2(row, uTime)) - 0.5) * 0.014);
+  // VCD: ara sıra ekrandan geçen ince parazit bandı
+  float band = fract(uTime * 0.05);
+  float near = vcd * (1.0 - smoothstep(0.0, 0.02, abs(g.y - band)));
+  g.x += near * (h(vec2(floor(g.y * uView.y), uTime)) - 0.5) * 0.004;
   vec2 p = g * uView;
-  vec3 col = vcd > 0.5 ? texture2D(uImg, g).rgb : texture2D(uImg, (floor(p) + 0.5) / uView).rgb;
+  // piksel kenarlarını yumuşak ama net büyüt
+  vec2 cell = floor(p) + 0.5, d = p - cell;
+  vec2 sharp = cell + clamp(d * 3.0, -0.5, 0.5);
+  vec3 col = texture2D(uImg, sharp / uView).rgb;
+  // hafif parıltı: komşu piksellerden az ışık
+  vec3 glow = (texture2D(uImg, (p + vec2(1.0, 0.0)) / uView).rgb + texture2D(uImg, (p - vec2(1.0, 0.0)) / uView).rgb) * 0.5;
+  col = col + max(glow - col, 0.0) * 0.12;
+  // yumuşak tarama çizgileri (yalnız ekran yeterince büyükse)
   float rowPx = uOut.y / uView.y;
-  float k = (0.3 + 0.12 * vcd) * clamp((rowPx - 1.6) / 2.0, 0.0, 1.0);
-  float fl = vcd * step(0.5, fract(uTime * 30.0)) * 0.08;
-  col *= 1.0 - k * (1.0 - sin(3.14159 * fract(p.y + fl)));
-  col *= 1.0 + k * 0.3;
-  col += near * vcd * 0.07;
+  float k = 0.16 * clamp((rowPx - 1.6) / 2.0, 0.0, 1.0);
+  col *= 1.0 - k * (1.0 - sin(3.14159 * fract(p.y)));
+  col *= 1.0 + k * 0.35;
+  // ince RGB maske
+  float m = mod(gl_FragCoord.x, 3.0);
+  col *= 1.0 - 0.04 * clamp((rowPx - 2.0), 0.0, 1.0) + 0.04 * clamp((rowPx - 2.0), 0.0, 1.0) * vec3(step(m, 1.0), step(1.0, m) * step(m, 2.0), step(2.0, m));
+  col += near * 0.03;
   vec2 v = q * vec2(1.0, 1.1);
-  col *= 1.0 - dot(v, v) * (0.55 + 0.4 * vcd);
-  col += (h(floor(gl_FragCoord.xy * 0.5) + fract(uTime) * 91.0) - 0.5) * (0.03 + 0.05 * vcd);
+  col *= 1.0 - dot(v, v) * 0.28;
+  col += (h(floor(gl_FragCoord.xy * 0.5) + fract(uTime) * 91.0) - 0.5) * (0.008 + 0.012 * vcd);
   gl_FragColor = vec4(col, 1.0);
 }`;
   let gl = null, glp = null, direct = null;

@@ -24,7 +24,7 @@ Bu, türün klasiklerinden esinlenen ama adı, karakterleri, çizimleri, sesleri
 
 Patronlara yalnız dinamit patlaması işler. Pres ve Yıkım Robotu'nun sarsıntısından önce zemin kırmızı yanıp söner: oradan çekil.
 
-**Ekran:** Oyun keskin piksellerle, düz bir web oyunu olarak açılır. İstersen C tuşu ya da **Ekran** düğmesiyle **Tüplü TV** (tarama çizgileri) ya da **VCD** (soluk, taşan renkler, parazit bandı, bombeli tüp) görünümüne geçebilirsin; seçim hatırlanır.
+**Ekran:** Oyun keskin piksellerle, düz bir web oyunu olarak açılır. İstersen C tuşu ya da **Ekran** düğmesiyle **Tüplü TV** (hafif tarama çizgileri, ince RGB maske, hafif tüp eğriliği) ya da **VCD** (hafif renk taşması ve bantlanma, ara sıra ince parazit bandı) görünümüne geçebilirsin. İkisi de hafif tutulur: renkler canlı kalır, yazılar okunur. Seçim hatırlanır.
 
 **Ödüller:** +1 dinamit · +1 menzil · hız · kask (bir kez korur).
 
