@@ -48,14 +48,14 @@
 
   // ---------- yazı ve paneller ----------
   const FONT = '"Baloo 2", "Fredoka", "Nunito", "Trebuchet MS", "Segoe UI", system-ui, sans-serif';
-  function text(s, x, y, col = '#fff4e0', size = 20, align = 'left', outline = '#1a1020', weight = 800) {
+  function text(s, x, y, col = '#f2ece2', size = 20, align = 'left', outline = '#120e0c', weight = 800) {
     ctx.font = `${weight} ${Math.round(size)}px ${FONT}`;
     ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
     if (outline) { ctx.lineWidth = Math.max(2, size * 0.2); ctx.strokeStyle = outline; ctx.strokeText(s, x, y); }
     ctx.fillStyle = col; ctx.fillText(s, x, y);
   }
   function textW(s, size, weight = 800) { ctx.font = `${weight} ${Math.round(size)}px ${FONT}`; return ctx.measureText(s).width; }
-  function panel(x, y, w, h, r, fill = 'rgba(24,16,34,.86)', stroke = 'rgba(255,214,120,.9)', lw = 0) {
+  function panel(x, y, w, h, r, fill = 'rgba(20,18,16,.9)', stroke = 'rgba(240,160,40,.95)', lw = 0) {
     ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h);
     ctx.fillStyle = fill; ctx.fill();
     if (stroke) { ctx.lineWidth = lw || Math.max(2, r * 0.18); ctx.strokeStyle = stroke; ctx.stroke(); }
@@ -491,7 +491,7 @@
   }
   function stat(icon, value, x, y, s) {
     if (icon) ctx.drawImage(icon, x, y - s / 2, s, s);
-    text(String(value), x + s * 1.12, y, '#fff4e0', s * 0.72);
+    text(String(value), x + s * 1.12, y, '#f2ece2', s * 0.72);
   }
   function hud(G, t) {
     const hb = hudBoxes(), T = L.T;
@@ -501,11 +501,11 @@
       if (hb.left) {
         const { x, y, w } = hb.left, cx = x + w / 2;
         panel(x, y, w, T * 6.4, T * 0.4);
-        text('BÖLÜM', cx, y + T * 0.75, '#c8bfd8', T * 0.45, 'center');
-        text(stageLabel(G.stage), cx, y + T * 1.6, '#ffd36a', T * 1.15, 'center');
-        text(upper(worldName(G.world)), cx, y + T * 2.55, '#fff4e0', Math.min(T * 0.5, (w * 0.9) / Math.max(6, worldName(G.world).length) * 1.6), 'center');
+        text('BÖLÜM', cx, y + T * 0.75, '#bfb6a8', T * 0.45, 'center');
+        text(stageLabel(G.stage), cx, y + T * 1.6, '#ffb43a', T * 1.15, 'center');
+        text(upper(worldName(G.world)), cx, y + T * 2.55, '#f2ece2', Math.min(T * 0.5, (w * 0.9) / Math.max(6, worldName(G.world).length) * 1.6), 'center');
         stat(S.helmetIcon(0), 'x' + Math.max(0, G.lives), cx - s * 1.1, y + T * 3.7, s);
-        text(String(G.score).padStart(6, '0'), cx, y + T * 5.3, '#ffd36a', T * 0.62, 'center');
+        text(String(G.score).padStart(6, '0'), cx, y + T * 5.3, '#ffb43a', T * 0.62, 'center');
         panel(hb.right.x, hb.right.y, hb.right.w, T * (B && B.alive ? 6.4 : 3.6), T * 0.4);
         const rx = hb.right.x + hb.right.w / 2 - s * 1.1;
         stat(S.item('bomb', 0), p.bombs, rx, hb.right.y + T * 1.0, s);
@@ -515,18 +515,18 @@
         const { x, y, w, h } = hb.top;
         panel(x, y, w, h, T * 0.35);
         const cy = y + h * (B && B.alive ? 0.34 : 0.5), sz = Math.min(s, h * 0.42);
-        text(stageLabel(G.stage), x + T * 0.4, cy, '#ffd36a', sz * 0.95);
+        text(stageLabel(G.stage), x + T * 0.4, cy, '#ffb43a', sz * 0.95);
         stat(S.helmetIcon(0), 'x' + Math.max(0, G.lives), x + w * 0.27, cy, sz);
         stat(S.item('bomb', 0), p.bombs, x + w * 0.47, cy, sz);
         stat(S.item('fire', 0), p.fire, x + w * 0.62, cy, sz);
-        text(String(G.score).padStart(6, '0'), x + w - T * 0.4, cy, '#ffd36a', sz * 0.75, 'right');
+        text(String(G.score).padStart(6, '0'), x + w - T * 0.4, cy, '#ffb43a', sz * 0.75, 'right');
         if (B && B.alive) bossBar(G, t, x + T * 0.4, y + h * 0.74, w - T * 0.8, true);
       }
     } else {
       const left = Math.max(0, Math.ceil(G.battleT));
       const warn = G.battleT <= 10 && Math.floor(t * 4) % 2;
       const label = G.battleT > 0 ? Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0') : 'DİKKAT';
-      const col = warn || G.battleT <= 0 ? '#ff6a58' : '#fff4e0';
+      const col = warn || G.battleT <= 0 ? '#ff6a58' : '#f2ece2';
       const row = (p, x, y, s) => {
         ctx.globalAlpha = p.alive ? 1 : 0.35;
         ctx.drawImage(S.helmetIcon(p.id), x, y - s / 2, s, s);
@@ -564,7 +564,7 @@
     const x = W / 2 - w / 2, y = L.ay + L.ah * cy - h / 2;
     panel(x, y, w, h, T * 0.45);
     let yy = y + T * 0.3;
-    lines.forEach(([s, col], i) => { yy += sizes[i] * 0.725; text(s, W / 2, yy, col || '#fff4e0', sizes[i], 'center'); yy += sizes[i] * 0.725; });
+    lines.forEach(([s, col], i) => { yy += sizes[i] * 0.725; text(s, W / 2, yy, col || '#f2ece2', sizes[i], 'center'); yy += sizes[i] * 0.725; });
   }
 
   function drawGame(t) {
@@ -579,95 +579,95 @@
     if (G.phase === 'intro') {
       if (G.mode === 'story') {
         const first = (G.stage - 1) % 10 === 0;
-        if (G.boss) banner([['PATRON', '#ff6a58', 16], [upper(G.stageName), '#ffd36a'], ['BÖLÜM ' + stageLabel(G.stage), '#c8bfd8']]);
-        else if (first) banner([[G.world + '. DÜNYA', '#c8bfd8'], [upper(worldName(G.world)), '#ffd36a', 16], ['BÖLÜM ' + stageLabel(G.stage), '#fff4e0']]);
-        else banner([['BÖLÜM ' + stageLabel(G.stage), '#ffd36a', 16]]);
-      } else banner([['TUR ' + G.round, '#ffd36a', 16], [upper(worldName(G.world)), '#c8bfd8'], ['HAZIR OL!', '#fff4e0']]);
+        if (G.boss) banner([['PATRON', '#ff6a58', 16], [upper(G.stageName), '#ffb43a'], ['BÖLÜM ' + stageLabel(G.stage), '#bfb6a8']]);
+        else if (first) banner([[G.world + '. DÜNYA', '#bfb6a8'], [upper(worldName(G.world)), '#ffb43a', 16], ['BÖLÜM ' + stageLabel(G.stage), '#f2ece2']]);
+        else banner([['BÖLÜM ' + stageLabel(G.stage), '#ffb43a', 16]]);
+      } else banner([['TUR ' + G.round, '#ffb43a', 16], [upper(worldName(G.world)), '#bfb6a8'], ['HAZIR OL!', '#f2ece2']]);
     } else if (G.phase === 'clear') {
-      if (G.boss) banner([['PATRON YENİLDİ!', '#6ad86a', 16], ['+1 CAN', '#ffd36a']]);
-      else banner([['YUKARI ÇIKTIN!', '#6ad86a', 16], ['+1000', '#ffd36a']]);
-    } else if (G.phase === 'end') banner([['GÜNEŞE ÇIKTIN!', '#ffd36a', 16], ['50 KATIN HEPSİ BİTTİ', '#fff4e0'], ['SKOR ' + G.score, '#6ad86a'], ['ENTER: MENÜ', '#c8bfd8']]);
-    else if (G.phase === 'over') banner([['OYUN BİTTİ', '#ff6a58', 16], ['SKOR ' + G.score, '#ffd36a'], ['ENTER: MENÜ', '#c8bfd8']]);
-    else if (G.phase === 'roundEnd') banner([[G.winner >= 0 ? name(G.winner) + ' KAZANDI' : 'BERABERE', G.winner >= 0 ? S.PLAYER_COLORS[G.winner].ui : '#fff4e0', 16]]);
-    else if (G.phase === 'matchEnd') banner([['ŞAMPİYON', '#ffd36a', 16], [name(G.champion), S.PLAYER_COLORS[G.champion].ui], ['ENTER: DEVAM', '#c8bfd8']]);
+      if (G.boss) banner([['PATRON YENİLDİ!', '#6ad86a', 16], ['+1 CAN', '#ffb43a']]);
+      else banner([['YUKARI ÇIKTIN!', '#6ad86a', 16], ['+1000', '#ffb43a']]);
+    } else if (G.phase === 'end') banner([['GÜNEŞE ÇIKTIN!', '#ffb43a', 16], ['50 KATIN HEPSİ BİTTİ', '#f2ece2'], ['SKOR ' + G.score, '#6ad86a'], ['ENTER: MENÜ', '#bfb6a8']]);
+    else if (G.phase === 'over') banner([['OYUN BİTTİ', '#ff6a58', 16], ['SKOR ' + G.score, '#ffb43a'], ['ENTER: MENÜ', '#bfb6a8']]);
+    else if (G.phase === 'roundEnd') banner([[G.winner >= 0 ? name(G.winner) + ' KAZANDI' : 'BERABERE', G.winner >= 0 ? S.PLAYER_COLORS[G.winner].ui : '#f2ece2', 16]]);
+    else if (G.phase === 'matchEnd') banner([['ŞAMPİYON', '#ffb43a', 16], [name(G.champion), S.PLAYER_COLORS[G.champion].ui], ['ENTER: DEVAM', '#bfb6a8']]);
     if (G.mode === 'battle' && G.phase === 'play' && G.battleT <= 0 && G.battleT > -1.5) banner([['ALAN DARALIYOR!', '#ff6a58']], 0.55);
-    if (G.paused) banner([['DURAKLATILDI', '#ffd36a', 16], [(app.pauseIndex === 0 ? '▶ ' : '   ') + 'DEVAM', app.pauseIndex === 0 ? '#ffd36a' : '#fff4e0'], [(app.pauseIndex === 1 ? '▶ ' : '   ') + 'ANA MENÜ', app.pauseIndex === 1 ? '#ffd36a' : '#fff4e0']]);
+    if (G.paused) banner([['DURAKLATILDI', '#ffb43a', 16], [(app.pauseIndex === 0 ? '▶ ' : '   ') + 'DEVAM', app.pauseIndex === 0 ? '#ffb43a' : '#f2ece2'], [(app.pauseIndex === 1 ? '▶ ' : '   ') + 'ANA MENÜ', app.pauseIndex === 1 ? '#ffb43a' : '#f2ece2']]);
   }
 
   // ---------- çizim: menüler ----------
   function drawBackdrop(t, w = 1) {
     background(w);
     drawArena(app.deco, t);
-    ctx.fillStyle = 'rgba(10,6,16,.62)'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(8,6,4,.62)'; ctx.fillRect(0, 0, W, H);
   }
   function menuList(items, index, x, y, gap, size) {
     items.forEach((label, i) => {
       const on = i === index, yy = y + i * gap;
       if (on) {
         const w = textW(label, size) + size * 3.6;
-        panel(x - w / 2, yy - size * 0.78, w, size * 1.56, size * 0.78, 'rgba(255,211,106,.18)', 'rgba(255,211,106,.8)');
+        panel(x - w / 2, yy - size * 0.78, w, size * 1.56, size * 0.78, 'rgba(240,160,40,.2)', 'rgba(240,160,40,.95)');
         ctx.drawImage(S.bomb(Math.floor(performance.now() / 120) % 3), x - w / 2 + size * 0.35, yy - size * 0.62, size * 1.2, size * 1.2);
       }
-      text(label, x + (on ? size * 0.45 : 0), yy, on ? '#ffd36a' : '#fff4e0', size, 'center');
+      text(label, x + (on ? size * 0.45 : 0), yy, on ? '#ffb43a' : '#f2ece2', size, 'center');
     });
   }
   function drawTitle(t) {
     drawBackdrop(t, 1);
     const T = L.T, cx = W / 2, top = L.ay;
     const bob = Math.sin(t * 2) * T * 0.08;
-    text('BOMBA', cx, top + T * 1.5 + bob, '#ff7a3a', T * 1.9, 'center', '#3a1408', 900);
-    text('USTASI', cx, top + T * 3.0 + bob, '#ffd36a', T * 1.25, 'center', '#3a2408', 900);
-    text('Yer altından kaçış!', cx, top + T * 4.05, '#c8bfd8', T * 0.48, 'center');
+    text('BOMBA', cx, top + T * 1.5 + bob, '#ff6a1e', T * 1.9, 'center', '#120a06', 900);
+    text('USTASI', cx, top + T * 3.0 + bob, '#ffb43a', T * 1.25, 'center', '#120a06', 900);
+    text('Yer altından kaçış!', cx, top + T * 4.05, '#bfb6a8', T * 0.48, 'center');
     ctx.drawImage(S.player(0, 'down', Math.floor(t * 3) % 3), cx - T * 5.2, top + T * 1.2 + bob, T * 1.6, T * 1.6);
     ctx.drawImage(S.bomb(Math.floor(t * 6) % 3), cx + T * 3.7, top + T * 1.3, T * 1.4, T * 1.4);
     const items = MENU_TITLE();
     menuList(items.map((it) => it.label), app.menuIndex, cx, top + T * 5.4, T * 1.0, T * 0.6);
-    text('K: TELEFONLA OYNA   ·   M: SES', cx, top + L.ah - T * 0.7, '#a89fbc', T * 0.4, 'center');
+    text('K: TELEFONLA OYNA   ·   M: SES', cx, top + L.ah - T * 0.7, '#9a9286', T * 0.4, 'center');
   }
   function drawHelp(t) {
     drawBackdrop(t, 1);
     const T = L.T, w = Math.min(L.aw - T, T * 12), x = W / 2 - w / 2, y = L.ay + T * 0.5;
     panel(x, y, w, L.ah - T, T * 0.5);
-    text('NASIL OYNANIR', W / 2, y + T * 0.8, '#ffd36a', T * 0.75, 'center');
+    text('NASIL OYNANIR', W / 2, y + T * 0.8, '#ffb43a', T * 0.75, 'center');
     const lines = [
-      ['Sakar madenci göçükte mahsur kaldı!', '#fff4e0'], ['Gevşek toprağı dinamitle patlat,', '#fff4e0'],
-      ['yaratıkları kovala, merdiveni bul', '#fff4e0'], ['ve 50 kat yukarı, güneşe çık.', '#fff4e0'],
-      ['OKLAR: yürü  ·  BOŞLUK: dinamit  ·  P: duraklat', '#c8bfd8'],
+      ['Sakar madenci göçükte mahsur kaldı!', '#f2ece2'], ['Gevşek toprağı dinamitle patlat,', '#f2ece2'],
+      ['yaratıkları kovala, merdiveni bul', '#f2ece2'], ['ve 50 kat yukarı, güneşe çık.', '#f2ece2'],
+      ['OKLAR: yürü  ·  BOŞLUK: dinamit  ·  P: duraklat', '#bfb6a8'],
     ];
-    lines.forEach(([s, c], i) => text(s, W / 2, y + T * (1.8 + i * 0.7 + (i === 4 ? 0.3 : 0)), c, T * 0.42, 'center', '#1a1020', 700));
+    lines.forEach(([s, c], i) => text(s, W / 2, y + T * (1.8 + i * 0.7 + (i === 4 ? 0.3 : 0)), c, T * 0.42, 'center', '#120e0c', 700));
     const it = [['bomb', '+1 dinamit'], ['fire', '+1 menzil'], ['speed', 'daha hızlı'], ['helmet', 'baret: bir kez korur']];
     it.forEach(([k, s], i) => {
       const cx = x + T * 0.7 + (i % 2) * w / 2, cy = y + T * 5.9 + Math.floor(i / 2) * T * 1.2;
       ctx.drawImage(S.item(k, 0), cx, cy - T * 0.45, T * 0.9, T * 0.9);
-      text(s, cx + T * 1.1, cy, '#fff4e0', T * 0.42, 'left', '#1a1020', 700);
+      text(s, cx + T * 1.1, cy, '#f2ece2', T * 0.42, 'left', '#120e0c', 700);
     });
-    text('Her dünyanın sonunda bir patron var!', W / 2, y + T * 8.6, '#ff8a70', T * 0.42, 'center', '#1a1020', 700);
-    text('Kapışma: 2. oyuncu WASD + F', W / 2, y + T * 9.4, '#c8bfd8', T * 0.38, 'center', '#1a1020', 700);
-    text('ENTER: GERİ', W / 2, y + L.ah - T * 1.6, '#a89fbc', T * 0.42, 'center');
+    text('Her dünyanın sonunda bir patron var!', W / 2, y + T * 8.6, '#ff8a70', T * 0.42, 'center', '#120e0c', 700);
+    text('Kapışma: 2. oyuncu WASD + F', W / 2, y + T * 9.4, '#bfb6a8', T * 0.38, 'center', '#120e0c', 700);
+    text('ENTER: GERİ', W / 2, y + L.ah - T * 1.6, '#9a9286', T * 0.42, 'center');
   }
   function drawLobby(t) {
     drawBackdrop(t, app.map || 1);
     const T = L.T, w = Math.min(L.aw - T, T * 11), x = W / 2 - w / 2, top = L.ay;
-    text('KAPIŞMA', W / 2, top + T * 0.9, '#ffd36a', T * 1.0, 'center');
-    text('3 TUR ALAN KAZANIR', W / 2, top + T * 1.8, '#c8bfd8', T * 0.42, 'center');
+    text('KAPIŞMA', W / 2, top + T * 0.9, '#ffb43a', T * 1.0, 'center');
+    text('3 TUR ALAN KAZANIR', W / 2, top + T * 1.8, '#bfb6a8', T * 0.42, 'center');
     app.slots.forEach((s, i) => {
       const y = top + T * 2.5 + i * T * 1.25, on = app.lobbyIndex === i;
-      panel(x, y, w, T * 1.05, T * 0.3, on ? 'rgba(255,211,106,.2)' : 'rgba(24,16,34,.8)', on ? 'rgba(255,211,106,.9)' : 'rgba(255,255,255,.12)');
+      panel(x, y, w, T * 1.05, T * 0.3, on ? 'rgba(240,160,40,.2)' : 'rgba(20,18,16,.85)', on ? 'rgba(240,160,40,.95)' : 'rgba(255,255,255,.12)');
       ctx.globalAlpha = s.type === 'off' ? 0.35 : 1;
       ctx.drawImage(S.player(i, 'down', 0), x + T * 0.2, y + T * 0.02, T, T);
       text('OYUNCU ' + (i + 1), x + T * 1.4, y + T * 0.53, S.PLAYER_COLORS[i].ui, T * 0.46);
       ctx.globalAlpha = 1;
       const lab = SLOT_LABEL[s.type];
-      text((on && s.type !== 'phone' ? '◀ ' : '') + lab + (on && s.type !== 'phone' ? ' ▶' : ''), x + w - T * 0.35, y + T * 0.53, s.type === 'off' ? '#7a7290' : '#fff4e0', T * 0.44, 'right');
+      text((on && s.type !== 'phone' ? '◀ ' : '') + lab + (on && s.type !== 'phone' ? ' ▶' : ''), x + w - T * 0.35, y + T * 0.53, s.type === 'off' ? '#6e685e' : '#f2ece2', T * 0.44, 'right');
     });
     const onMap = app.lobbyIndex === 4, my = top + T * 7.6;
-    panel(x, my, w, T * 0.95, T * 0.3, onMap ? 'rgba(255,211,106,.2)' : 'rgba(24,16,34,.8)', onMap ? 'rgba(255,211,106,.9)' : 'rgba(255,255,255,.12)');
-    text('HARİTA', x + T * 0.4, my + T * 0.48, '#c8bfd8', T * 0.44);
-    text((onMap ? '◀ ' : '') + (app.map ? upper(worldName(app.map)) : 'KARIŞIK') + (onMap ? ' ▶' : ''), x + w - T * 0.35, my + T * 0.48, '#fff4e0', T * 0.44, 'right');
+    panel(x, my, w, T * 0.95, T * 0.3, onMap ? 'rgba(240,160,40,.2)' : 'rgba(20,18,16,.85)', onMap ? 'rgba(240,160,40,.95)' : 'rgba(255,255,255,.12)');
+    text('HARİTA', x + T * 0.4, my + T * 0.48, '#bfb6a8', T * 0.44);
+    text((onMap ? '◀ ' : '') + (app.map ? upper(worldName(app.map)) : 'KARIŞIK') + (onMap ? ' ▶' : ''), x + w - T * 0.35, my + T * 0.48, '#f2ece2', T * 0.44, 'right');
     const ok = app.slots.filter((s) => s.type !== 'off').length >= 2, on = app.lobbyIndex === 5;
     menuList(['BAŞLA'], on ? 0 : -1, W / 2, top + T * 9.4, 0, T * 0.62);
     if (!ok) text('en az 2 oyuncu gerekli', W / 2, top + T * 10.2, '#ff8a70', T * 0.36, 'center');
-    text('K: TELEFONLA KATIL  ·  2. KLAVYE: WASD + F  ·  ESC: GERİ', W / 2, top + L.ah - T * 0.6, '#a89fbc', T * 0.36, 'center');
+    text('K: TELEFONLA KATIL  ·  2. KLAVYE: WASD + F  ·  ESC: GERİ', W / 2, top + L.ah - T * 0.6, '#9a9286', T * 0.36, 'center');
   }
   function drawLevels(t) {
     const n = app.levelSel, G = preview(n), T = L.T;
@@ -677,29 +677,29 @@
     const chips = (x, y, w) => {
       const gap = w / 50;
       for (let k = 1; k <= TOTAL; k++) {
-        ctx.fillStyle = k === n ? '#ffd36a' : k % 10 === 0 ? '#c8402a' : 'rgba(255,255,255,.22)';
+        ctx.fillStyle = k === n ? '#ffb43a' : k % 10 === 0 ? '#c8402a' : 'rgba(255,255,255,.22)';
         ctx.fillRect(x + (k - 1) * gap + Math.floor((k - 1) / 10) * 0, y, Math.max(2, gap * 0.7), k === n ? T * 0.3 : T * 0.18);
       }
     };
     if (hb.left) {
       const { x, y, w } = hb.left, cx = x + w / 2;
       panel(x, y, w, T * 6.8, T * 0.4);
-      text('BÖLÜM', cx, y + T * 0.75, '#c8bfd8', T * 0.45, 'center');
-      text('◀ ' + stageLabel(n) + ' ▶', cx, y + T * 1.65, '#ffd36a', T * 0.95, 'center');
-      text(upper(worldName(G.world)), cx, y + T * 2.65, '#fff4e0', Math.min(T * 0.5, w / Math.max(6, worldName(G.world).length) * 1.6), 'center');
+      text('BÖLÜM', cx, y + T * 0.75, '#bfb6a8', T * 0.45, 'center');
+      text('◀ ' + stageLabel(n) + ' ▶', cx, y + T * 1.65, '#ffb43a', T * 0.95, 'center');
+      text(upper(worldName(G.world)), cx, y + T * 2.65, '#f2ece2', Math.min(T * 0.5, w / Math.max(6, worldName(G.world).length) * 1.6), 'center');
       if (boss) { text('PATRON', cx, y + T * 3.6, '#ff6a58', T * 0.5, 'center'); text(upper(G.stageName), cx, y + T * 4.3, '#ff8a70', Math.min(T * 0.45, w / Math.max(6, G.stageName.length) * 1.6), 'center'); }
       chips(x + T * 0.4, y + T * 5.4, w - T * 0.8);
       const r = hb.right;
       panel(r.x, r.y, r.w, T * 4.6, T * 0.4);
       const tips = [['◀ ▶', 'bölüm'], ['▲ ▼', 'dünya'], ['ENTER', 'oyna'], ['ESC', 'menü']];
-      tips.forEach(([k, v], i) => { text(k, r.x + T * 0.4, r.y + T * (0.9 + i * 0.95), '#ffd36a', T * 0.45); text(v, r.x + r.w - T * 0.4, r.y + T * (0.9 + i * 0.95), '#fff4e0', T * 0.45, 'right', '#1a1020', 700); });
+      tips.forEach(([k, v], i) => { text(k, r.x + T * 0.4, r.y + T * (0.9 + i * 0.95), '#ffb43a', T * 0.45); text(v, r.x + r.w - T * 0.4, r.y + T * (0.9 + i * 0.95), '#f2ece2', T * 0.45, 'right', '#120e0c', 700); });
     } else {
       const { x, y, w, h } = hb.top;
       panel(x, y, w, h, T * 0.35);
-      text('◀ ' + stageLabel(n) + ' ▶', x + T * 0.4, y + h * 0.36, '#ffd36a', h * 0.32);
-      text(upper(worldName(G.world)) + (boss ? '  ·  PATRON' : ''), x + w - T * 0.4, y + h * 0.36, boss ? '#ff8a70' : '#fff4e0', h * 0.22, 'right');
+      text('◀ ' + stageLabel(n) + ' ▶', x + T * 0.4, y + h * 0.36, '#ffb43a', h * 0.32);
+      text(upper(worldName(G.world)) + (boss ? '  ·  PATRON' : ''), x + w - T * 0.4, y + h * 0.36, boss ? '#ff8a70' : '#f2ece2', h * 0.22, 'right');
       chips(x + T * 0.4, y + h * 0.72, w - T * 0.8);
-      text('ENTER: OYNA', W / 2, L.ay + L.ah - T * 0.45, '#fff4e0', T * 0.42, 'center');
+      text('ENTER: OYNA', W / 2, L.ay + L.ah - T * 0.45, '#f2ece2', T * 0.42, 'center');
     }
   }
 
