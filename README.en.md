@@ -2,7 +2,7 @@
 
 *[Türkçe](README.md) | English*
 
-A cartoon-style maze-and-dynamite game about a clumsy miner escaping from underground. Play solo through 50 levels and 5 bosses, or battle up to 4 players on the same screen. Phones can be used as controllers.
+A pixel-art maze-and-dynamite game set across five construction-site worlds. Play solo through 50 levels and 5 bosses, or battle up to 4 players on the same screen. Phones can be used as controllers.
 
 **▶ Play:** https://hamikumbasar.github.io/bomba-ustasi/
 
@@ -10,22 +10,23 @@ Inspired by the classics of the genre, but the name, characters, art, sounds and
 
 ## The game
 
-- **Story:** The miner is trapped after a cave-in. Blast loose earth with dynamite, clear out the creatures, find the ladder hidden under the dirt and climb one floor up. Fifty floors later: sunlight.
-- **Single player: 50 levels, 5 worlds.** Every 10th level is a boss fight; beating a boss gives +1 life. **Continue** resumes from the furthest level reached.
-- **Level browser:** preview the starting layout of all 50 levels and jump straight into any of them (without affecting saved progress).
+- **Single player: 50 levels, 5 sites.** Blast obstacles with dynamite, clear out the enemies and find the exit hatch hidden under one of the obstacles. Every 10th level is a boss fight; beating a boss gives +1 life. **Continue** resumes from the furthest level reached. When you die you keep your dynamite and range, but lose speed and the hard hat.
+- **Level browser:** preview the starting layout of all 50 levels (← → one level, ↑ ↓ one world) and press Enter to jump straight into any of them, without affecting saved progress.
 - **Battle mode:** 2–4 players, maps from any world or mixed. Empty slots can be filled with AI players. First to 3 rounds wins; after 90 seconds the arena starts shrinking from the edges.
 
-| World | Setting | Boss |
-|---|---|---|
-| 1. Cave-in | dirt, rock, timber mine props | Giant Mole |
-| 2. Underground Lake | wet stone, stalactites, puddles | Crab Mother |
-| 3. Crystal Cave | purple rock, crystals | Giant Worm |
-| 4. Mushroom Forest | moss, giant glowing mushrooms | Bouncing Mushroom |
-| 5. Root Layer | open soil, tree roots, grass | Stone Guardian |
+| World | Setting | Enemies | Boss |
+|---|---|---|---|
+| 1. Construction | concrete, wooden crates, hazard tape | beetle, dust cloud, mole | Giant Excavator (sudden charge) |
+| 2. Harbour | quay, barrels, containers, sea | crab, seagull, dust cloud | Giant Crab (calls helpers) |
+| 3. Mine | dirt, ore rock, timber props | bat, mole, beetle | Giant Drill (bores through obstacles, chases you) |
+| 4. Factory | metal grating, boxes, machines, pipes | robot, spark, dust cloud | Press Machine (ground shock) |
+| 5. Skyscraper | rooftop at night, bricks, steel beams | seagull, robot, spark | Demolition Robot (all of the above) |
+
+Only dynamite blasts hurt bosses. Before the Press Machine and the Demolition Robot shake the ground, the floor flashes red: get off it.
+
+**Display:** The game opens as a plain web game with crisp pixels. Press C or the **Screen** button to switch to **CRT TV** (soft scanlines, a fine RGB mask, slight tube curvature) or **VCD** (light colour bleed and banding, an occasional thin noise band). Both are kept subtle: colours stay vivid and text stays readable. Your choice is remembered.
 
 **Power-ups:** +1 dynamite · +1 range · speed · hard hat (blocks one hit).
-
-All art is vector-based and drawn at the screen's native resolution, so it stays sharp on phones and 4K displays alike. Landscape and portrait layouts are both supported.
 
 ## Controls
 
@@ -34,6 +35,7 @@ All art is vector-based and drawn at the screen's native resolution, so it stays
 | Move | Arrow keys (player 2: WASD) | D-pad |
 | Dynamite / select | Space or Enter (player 2: F) | DYNAMITE |
 | Pause | P or Esc | Pause |
+| Screen (clean / CRT TV / VCD) | C | Screen button |
 | Sound | M | Sound button |
 | Use phone as controller | K | Play with phone |
 
@@ -41,9 +43,9 @@ All art is vector-based and drawn at the screen's native resolution, so it stays
 
 1. Press **Play with phone** (K) in the game.
 2. Scan the QR code with your phone, or open `hamikumbasar.github.io/bomba-ustasi/kumanda.html` and enter the 6-character code.
-3. In battle mode each phone takes a player slot.
+3. In the battle lobby each phone takes a player slot; other phones can scan the same code.
 
-Phones connect directly over **WebRTC**; pairing goes through the free [PeerJS](https://peerjs.com/) server. If a phone disconnects, the AI takes over that player until it comes back.
+Phones connect directly over **WebRTC**; pairing goes through the free [PeerJS](https://peerjs.com/) server, so devices need an internet connection. If a phone disconnects, the AI takes over that player until it comes back.
 
 ## Development
 
@@ -51,9 +53,10 @@ Plain JavaScript and HTML5 Canvas, no build step.
 
 - `src/core.js` — game rules, independent of rendering: map, movement, dynamite and flames, enemies, bosses, AI players, level and round flow
 - `src/levels.js` — the 50 level maps, generated by `python3 tools/bolumler.py`
-- `src/sprites.js` — cartoon vector art drawn in code and cached at screen size
-- `src/main.js` — screens, input, synthesized sound (Web Audio), layout and rendering
+- `src/sprites.js` — pixel art (16×16 tiles, drawn in code)
+- `src/main.js` — screens, input, synthesized sound (Web Audio), rendering and the optional CRT TV / VCD effect (two-pass WebGL)
 - `src/remote.js`, `kumanda.html` — phone controllers
+- `src/vendor/` — PeerJS and QR code libraries (MIT), `src/fonts/` — Press Start 2P (SIL OFL 1.1)
 - `tests/` — rule, map and boss tests: `node tests/core.test.js && node tests/levels.test.js`
 
 Run locally with `python3 -m http.server` and open `http://localhost:8000`. Every push to `main` deploys the site to GitHub Pages via GitHub Actions.
@@ -62,4 +65,4 @@ Built with AI-assisted development (Claude).
 
 ## License
 
-Code is MIT licensed (see [LICENSE](LICENSE)). Bundled libraries come with their own licenses.
+Code is MIT licensed (see [LICENSE](LICENSE)). The font and bundled libraries come with their own licenses.
