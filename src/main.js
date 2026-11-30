@@ -265,13 +265,13 @@ void main() {
     const items = [{ id: 'story', label: 'TEK OYUNCU' }];
     const max = Math.min(TOTAL, store.get('bu-kayit', 1));
     if (max > 1) items.push({ id: 'continue', label: 'DEVAM: BÖLÜM ' + stageLabel(max) });
-    items.push({ id: 'battle', label: 'KAPIŞMA' }, { id: 'help', label: 'NASIL OYNANIR' });
+    items.push({ id: 'levels', label: 'BÖLÜMLER' }, { id: 'battle', label: 'KAPIŞMA' }, { id: 'help', label: 'NASIL OYNANIR' });
     return items;
   };
   const SLOT_TYPES = ['key1', 'key2', 'cpu', 'off'];
   const SLOT_LABEL = { key1: 'OKLAR', key2: 'WASD', cpu: 'BİLGİSAYAR', off: 'YOK', phone: 'TELEFON' };
   const app = {
-    screen: 'title', menuIndex: 0, pauseIndex: 0, lobbyIndex: 0,
+    screen: 'title', menuIndex: 0, pauseIndex: 0, lobbyIndex: 0, levelSel: 1, fromGallery: false,
     slots: [{ type: 'key1' }, { type: 'cpu' }, { type: 'cpu' }, { type: 'off' }], map: 0,
     G: null, fx: [], shake: 0, seed: 1, deco: null,
   };
@@ -284,7 +284,16 @@ void main() {
   }
   app.deco = decoArena();
 
-  function startStory(stage) {
+  // Bölümler ekranı: her bölümün başlangıç hâli (bir kez kurulur, önbellekte tutulur).
+  const previews = new Map();
+  function preview(stage) {
+    if (!previews.has(stage)) { const G = BU.create(); BU.setupStory(G, stage, false); previews.set(stage, G); }
+    return previews.get(stage);
+  }
+  function toLevels() { app.screen = 'levels'; app.G = null; app.fromGallery = false; clearInputs(); }
+
+  function startStory(stage, fromGallery = false) {
+    app.fromGallery = fromGallery;
     const G = BU.create();
     BU.setupStory(G, stage, false);
     G.lives = RULES.startLives; G.score = 0;
@@ -301,7 +310,10 @@ void main() {
     app.G = G; app.screen = 'battle'; app.fx = [];
     clearInputs();
   }
-  function toTitle() { app.screen = 'title'; app.G = null; app.menuIndex = 0; clearInputs(); }
+  function toTitle() {
+    if (app.fromGallery) { toLevels(); return; } // bölümler ekranından açılan oyun oraya döner
+    app.screen = 'title'; app.G = null; app.menuIndex = 0; clearInputs();
+  }
   function toLobby() { app.screen = 'lobby'; app.G = null; app.lobbyIndex = 5; assignPhones(); clearInputs(); }
 
   // ---------- giriş ----------
@@ -359,6 +371,10 @@ void main() {
     if (app.screen === 'title') {
       const n = MENU_TITLE().length;
       if (d === 'up' || d === 'down') { app.menuIndex = (app.menuIndex + (d === 'up' ? n - 1 : 1)) % n; sfx.move(); }
+    } else if (app.screen === 'levels') {
+      // sağ/sol: bir bölüm, yukarı/aşağı: bir dünya (10 bölüm)
+      const step = { left: -1, right: 1, up: -10, down: 10 }[d];
+      app.levelSel = ((app.levelSel - 1 + step + TOTAL * 10) % TOTAL) + 1; sfx.move();
     } else if (app.screen === 'lobby') {
       if (d === 'up' || d === 'down') { app.lobbyIndex = (app.lobbyIndex + (d === 'up' ? 5 : 1)) % 6; sfx.move(); }
       else if (app.lobbyIndex < 4) { cycleSlot(app.lobbyIndex, d === 'right' ? 1 : -1); sfx.move(); }
@@ -374,9 +390,11 @@ void main() {
       sfx.select();
       if (it.id === 'story') startStory(1);
       else if (it.id === 'continue') startStory(store.get('bu-kayit', 1));
+      else if (it.id === 'levels') toLevels();
       else if (it.id === 'battle') toLobby();
       else app.screen = 'help';
     } else if (app.screen === 'help') { sfx.select(); app.screen = 'title'; }
+    else if (app.screen === 'levels') { sfx.select(); startStory(app.levelSel, true); }
     else if (app.screen === 'lobby') {
       if (app.lobbyIndex < 4) { cycleSlot(app.lobbyIndex, 1); sfx.move(); return; }
       if (app.lobbyIndex === 4) { app.map = (app.map + 1) % 6; sfx.move(); return; }
@@ -389,7 +407,7 @@ void main() {
     }
   }
   function back() {
-    if (app.screen === 'help' || app.screen === 'lobby') { app.screen = 'title'; app.menuIndex = 0; }
+    if (app.screen === 'help' || app.screen === 'lobby' || app.screen === 'levels') { app.screen = 'title'; app.menuIndex = 0; }
     else if (inGame()) togglePause();
   }
   function cycleSlot(i, step) {
@@ -453,7 +471,7 @@ void main() {
         case 'helmet': sfx.helmet(); buzzSlot(e.id, 60); break;
         case 'enemy': sfx.enemy(); app.fx.push({ x: e.x, y: e.y, text: String(e.points), t: 1 }); break;
         case 'doorOpen': sfx.door(); break;
-        case 'clear': (e.boss ? sfx.win : sfx.clear)(); store.set('bu-kayit', Math.min(TOTAL, Math.max(store.get('bu-kayit', 1), e.stage + 1))); break;
+        case 'clear': (e.boss ? sfx.win : sfx.clear)(); if (!app.fromGallery) store.set('bu-kayit', Math.min(TOTAL, Math.max(store.get('bu-kayit', 1), e.stage + 1))); break;
         case 'end': sfx.win(); break;
         case 'bossHit': sfx.bossHit(); app.shake = 0.3; break;
         case 'bossDown': sfx.bossDown(); app.shake = 1.2; break;
@@ -691,7 +709,7 @@ void main() {
     ctx.drawImage(S.bomb(Math.floor(t * 6) % 3), 206, 62);
     const items = MENU_TITLE();
     items.forEach((it, i) => {
-      const y = 112 + i * 16, on = i === app.menuIndex;
+      const y = 106 + i * 14, on = i === app.menuIndex;
       if (on) ctx.drawImage(S.bomb(Math.floor(t * 8) % 3), 52, y - 5);
       text(it.label, 72, y, on ? '#f2c230' : '#e0d8c0');
     });
@@ -711,6 +729,27 @@ void main() {
     text('KAPIŞMA: 2. OYUNCU WASD+F', 16, 196, '#c8c0a8');
     text('HER DÜNYANIN SONUNDA PATRON', 16, 208, '#ff8a70');
     text('ENTER: GERİ', SW / 2, 224, '#a8a090', 8, 'center');
+  }
+  function drawLevels(t) {
+    const n = app.levelSel, G = preview(n);
+    drawArena(G, t);
+    // üst şerit: dünya, bölüm ve ad
+    ctx.fillStyle = '#18142c'; ctx.fillRect(0, 0, SW, AY - 4);
+    ctx.fillStyle = '#3c3468'; ctx.fillRect(0, AY - 5, SW, 1);
+    const boss = !!G.boss;
+    text('< ' + stageLabel(n) + ' >', 6, 4, '#f2c230');
+    text(upper(worldName(G.world)), SW - 6, 4, '#c8c0a8', 8, 'right');
+    text(upper(G.stageName || ''), 6, 15, boss ? '#ff6a58' : '#f0e8d0');
+    if (boss) text('PATRON', SW - 6, 15, '#ff6a58', 8, 'right');
+    // ilerleme: 50 küçük kare, dünyalara göre gruplu
+    for (let k = 1; k <= TOTAL; k++) {
+      const w = Math.ceil(k / 10) - 1, x = 8 + w * 49 + ((k - 1) % 10) * 4;
+      ctx.fillStyle = k === n ? '#f2c230' : k % 10 === 0 ? '#8a2a1e' : '#3c3468';
+      ctx.fillRect(x, AY - 3, 3, 2);
+    }
+    // alt bilgi
+    ctx.fillStyle = 'rgba(16,12,28,.82)'; ctx.fillRect(0, SH - 13, SW, 13);
+    text('ENTER: OYNA  ESC: MENÜ', SW / 2, SH - 10, '#a8a090', 8, 'center');
   }
   function drawLobby(t) {
     drawBackdrop(t);
@@ -745,6 +784,7 @@ void main() {
     if (app.screen === 'title') drawTitle(s);
     else if (app.screen === 'help') drawHelp(s);
     else if (app.screen === 'lobby') drawLobby(s);
+    else if (app.screen === 'levels') drawLevels(s);
     else if (app.G) drawGame(s);
   }
 
@@ -804,6 +844,6 @@ void main() {
   if (pauseBtn) pauseBtn.onclick = () => { if (inGame()) togglePause(); else back(); };
 
   // Testler ve geliştirme için.
-  window.__bu.startStory = startStory; window.__bu.startBattle = startBattle; window.__bu.toLobby = toLobby; window.__bu.toTitle = toTitle;
+  window.__bu.startStory = startStory; window.__bu.startBattle = startBattle; window.__bu.toLobby = toLobby; window.__bu.toTitle = toTitle; window.__bu.toLevels = toLevels;
   window.__bu.view = () => ({ webgl: !!gl, mode: screenMode, w: canvas.width, h: canvas.height });
 })();

@@ -9,6 +9,7 @@ Bu, türün klasiklerinden esinlenen ama adı, karakterleri, çizimleri, sesleri
 ## Oyun
 
 - **Tek oyuncu: 50 bölüm, 5 şantiye.** Engelleri dinamitle patlat, düşmanları temizle, engellerden birinin altındaki çıkış kapağını bul. Her dünyanın 10. bölümü bir patron dövüşüdür; patronu yenince +1 can. Ulaştığın en yüksek bölümden **Devam** ile sürdürebilirsin. Ölünce dinamit ve menzil kalır, hız ve kask gider.
+- **Bölümler:** Ana menüdeki **Bölümler** ekranında 50 bölümün hepsinin başlangıç görünümüne bakabilirsin (← → bir bölüm, ↑ ↓ bir dünya). Enter ile o bölümü hemen oyna; buradan oynanan bölümler kayıtlı ilerlemeni değiştirmez.
 - **Kapışma:** 2–4 oyuncu, haritası istediğin dünyadan ya da karışık. Boş yuvaları bilgisayar oyuncuları doldurabilir. 3 tur alan kazanır. 90 saniye sonra alan kenarlardan daralmaya başlar.
 
 | Dünya | Ortam | Düşmanlar | Patron |
