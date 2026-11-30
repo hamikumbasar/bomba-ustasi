@@ -6,7 +6,7 @@
 Her dünyanın 9 bölümü ayrı bir yerleşim desenine göre, 10. bölüm patron
 arenasıdır. Üretim tohumlu olduğu için her çalıştırmada aynı haritalar çıkar.
 Harita işaretleri:
-    #  duvar (kenar ve sütunlar)        X  dünyaya özgü ek engel (konteyner, kaya, makine...)
+    #  duvar (kenar ve sütunlar)        X  dünyaya özgü ek engel (direk, su, kristal, mantar, kök)
     .  zemin     c  sandık              D  kapıyı saklayan sandık
     B F S H  ödül saklayan sandık (dinamit, menzil, hız, kask)
     P  oyuncu    1 2 3  dünyanın düşman türleri    Z  patron (2×2 alanın sol üstü)
@@ -17,17 +17,17 @@ from collections import deque
 from pathlib import Path
 
 W, H = 15, 13
+# Hikâye: sakar madenci göçükte mahsur kaldı; 50 kat yukarı kazıp güneşe çıkmaya çalışır.
+# Bölümlerin adı yok (1-1, 1-2 ...); yalnız dünyaların ve patronların adı var.
+# Düşman anahtarları kurallardaki (core.js) davranışlardır; görünüşleri sprites.js'te:
+#   bocek=balçık  toz=yuvarlanan taş  kostebek=köstebek  yengec=mağara yengeci
+#   marti=mağara hayaleti  yarasa=yarasa  robot=mantar adam  kivilcim=ateş böceği
 WORLDS = [
-    ('İnşaat', ['bocek', 'toz', 'kostebek'],
-     ['Temel Kazısı', 'Kalıp İşleri', 'Demir Bağlama', 'Beton Dökümü', 'İskele', 'Çatı Katı', 'Sıva', 'Boya Badana', 'Anahtar Teslim'], 'kepce', 'Dev Kepçe'),
-    ('Liman', ['yengec', 'marti', 'toz'],
-     ['Rıhtım', 'Konteyner Sahası', 'Vinç Altı', 'Gümrük', 'Balıkçı Barınağı', 'Fener', 'Antrepo', 'Tersane', 'Mendirek'], 'yengec', 'Dev Yengeç'),
-    ('Maden', ['yarasa', 'kostebek', 'bocek'],
-     ['Giriş Galerisi', 'Kömür Damarı', 'Raylı Yol', 'Havalandırma', 'Asansör Kuyusu', 'Derin Ocak', 'Kristal Mağara', 'Grizu', 'Çöküntü'], 'matkap', 'Dev Matkap'),
-    ('Fabrika', ['robot', 'kivilcim', 'toz'],
-     ['Yükleme Rampası', 'Montaj Hattı', 'Kazan Dairesi', 'Boya Atölyesi', 'Döküm', 'Konveyör', 'Paketleme', 'Ambar', 'Kontrol Odası'], 'pres', 'Pres Makinesi'),
-    ('Gökdelen', ['marti', 'robot', 'kivilcim'],
-     ['Zemin Kat', 'Asansör Boşluğu', 'Onuncu Kat', 'Cam Cephe', 'Vinç Kulesi', 'Teras', 'Rüzgâr Katı', 'Anten', 'Son Kat'], 'robot', 'Yıkım Robotu'),
+    ('Göçük', ['bocek', 'toz', 'kostebek'], 'kepce', 'Koca Köstebek'),
+    ('Yer Altı Gölü', ['yengec', 'marti', 'toz'], 'yengec', 'Yengeç Ana'),
+    ('Kristal Mağara', ['yarasa', 'kostebek', 'bocek'], 'matkap', 'Dev Solucan'),
+    ('Mantar Ormanı', ['robot', 'kivilcim', 'toz'], 'pres', 'Zıp Zıp Mantar'),
+    ('Kök Katmanı', ['marti', 'robot', 'kivilcim'], 'robot', 'Taş Bekçi'),
 ]
 
 # Her dünyanın 9 bölümü için desen sırası.
@@ -252,7 +252,7 @@ def dist(a, b):
 
 
 def make_stage(n, w, k, r):
-    name, kinds, names, _, _ = WORLDS[w]
+    name, kinds, _, _ = WORLDS[w]
     g = base()
     start = [(1, 1), (1, 1), (W - 2, 1), (1, H - 2), (1, 1), (W - 2, H - 2), (1, 1), (1, H - 2), (7, H - 2)][k]
     # Desenden önce başlangıcı ayır ki ek engeller oraya gelmesin.
@@ -292,7 +292,7 @@ def make_stage(n, w, k, r):
     for c in r.sample(spots, count):
         g[c[1]][c[0]] = str(kinds.index(r.choice(pool)) + 1)
     g[start[1]][start[0]] = 'P'
-    return {'stage': n, 'world': w + 1, 'name': names[k], 'boss': None, 'map': [''.join(row) for row in g]}
+    return {'stage': n, 'world': w + 1, 'name': '', 'boss': None, 'map': [''.join(row) for row in g]}
 
 
 BOSS_BLOCKS = [
@@ -305,7 +305,7 @@ BOSS_BLOCKS = [
 
 
 def make_boss(n, w, r):
-    name, kinds, _, boss, boss_name = WORLDS[w]
+    name, kinds, boss, boss_name = WORLDS[w]
     g = base(pillars=False)
     for x, y in BOSS_BLOCKS[w]:
         g[y][x] = 'X'

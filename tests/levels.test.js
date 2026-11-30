@@ -23,7 +23,7 @@ L.forEach((lv, i) => {
   ok(lv.stage === i + 1, 'sıra ' + lv.stage);
   ok(lv.world === Math.floor(i / 10) + 1, lv.stage + ': dünya ' + lv.world);
   ok(!!lv.boss === ((i + 1) % 10 === 0), lv.stage + ': patron yeri');
-  ok(typeof lv.name === 'string' && lv.name.length > 2, lv.stage + ': ad');
+  ok(typeof lv.name === 'string' && (lv.boss ? lv.name.length > 2 : lv.name === ''), lv.stage + ': ad (yalnız patronlarda)');
   if (lv.boss) ok(!!BU.BOSS[lv.boss], lv.stage + ': bilinmeyen patron ' + lv.boss);
 });
 ok(WORLDS.length === 5 && WORLDS.every((w) => w.enemies.every((k) => BU.ENEMY[k])), 'dünya düşmanları tanımlı');
