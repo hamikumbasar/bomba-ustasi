@@ -18,7 +18,7 @@
   // kumanda.html ile aynı olmalı.
   const PREFIX = 'bombaustasi-';
   const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-  const SITE = 'https://hamikumbasae.github.io/bomba-ustasi/';
+  const SITE = 'https://hamikumbasar.github.io/bomba-ustasi/';
   const CODE_KEY = 'bu-kumanda-kod';
   const params = new URLSearchParams(location.search);
   const tvMode = document.body.classList.contains('tv');

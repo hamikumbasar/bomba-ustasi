@@ -2,7 +2,7 @@
 
 Beş şantiye dünyasında geçen, piksel çizimli bir dinamit labirent oyunu. Tek başına 50 bölüm ve 5 patron boyunca ilerleyebilir ya da aynı ekranda 4 kişiye kadar kapışabilirsin. Telefonlar kumanda olarak kullanılabilir.
 
-**▶ Oyna:** https://hamikumbasae.github.io/bomba-ustasi/
+**▶ Oyna:** https://hamikumbasar.github.io/bomba-ustasi/
 
 Bu, türün klasiklerinden esinlenen ama adı, karakterleri, çizimleri, sesleri ve bölümleri tamamen kendine ait bağımsız bir oyundur. Başka bir oyunun kodu, görseli ya da müziği kullanılmamıştır.
 
@@ -39,7 +39,7 @@ Patronlara yalnız dinamit patlaması işler. Pres ve Yıkım Robotu'nun sarsın
 ## Telefonu kumanda olarak kullan
 
 1. Oyunda **Telefonla oyna**'ya bas (K).
-2. Telefonun kamerasıyla QR kodu okut. Kamera yoksa telefonda `hamikumbasae.github.io/bomba-ustasi/kumanda.html` adresini açıp 6 karakterlik kodu yaz.
+2. Telefonun kamerasıyla QR kodu okut. Kamera yoksa telefonda `hamikumbasar.github.io/bomba-ustasi/kumanda.html` adresini açıp 6 karakterlik kodu yaz.
 3. Kapışma odasındayken her telefon bir oyuncu yuvasına oturur; başka telefonlar da aynı kodu okutabilir.
 
 Bağlantı WebRTC ile doğrudan kurulur; eşleştirmeyi [PeerJS](https://peerjs.com/)'in ücretsiz sunucusu yapar, bu yüzden cihazların internete bağlı olması gerekir. Bağlantısı kopan telefonun oyuncusunu bilgisayar devralır; telefon geri gelince yerini alır.
