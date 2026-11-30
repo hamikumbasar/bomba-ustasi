@@ -2,7 +2,7 @@
 
 *Türkçe | [English](README.en.md)*
 
-Sakar bir madencinin yer altından kaçışını anlatan, çizgi film tarzında bir dinamit labirent oyunu. Tek başına 50 bölüm ve 5 patron boyunca ilerleyebilir ya da aynı ekranda 4 kişiye kadar kapışabilirsin. Telefonlar kumanda olarak kullanılabilir.
+Beş şantiye dünyasında geçen, piksel çizimli bir dinamit labirent oyunu. Tek başına 50 bölüm ve 5 patron boyunca ilerleyebilir ya da aynı ekranda 4 kişiye kadar kapışabilirsin. Telefonlar kumanda olarak kullanılabilir.
 
 **▶ Oyna:** https://hamikumbasar.github.io/bomba-ustasi/
 
@@ -10,24 +10,23 @@ Bu, türün klasiklerinden esinlenen ama adı, karakterleri, çizimleri, sesleri
 
 ## Oyun
 
-- **Hikâye:** Sakar madenci göçükte mahsur kaldı. Gevşek toprağı dinamitle patlat, yaratıkları temizle, toprağın altına saklanmış merdiveni bul ve bir kat yukarı çık. 50 kat sonra güneş!
-- **Tek oyuncu: 50 bölüm, 5 dünya.** Her dünyanın 10. bölümü bir patron dövüşüdür; patronu yenince +1 can. Ulaştığın en yüksek bölümden **Devam** ile sürdürebilirsin. Ölünce dinamit ve menzil kalır, hız ve baret gider.
+- **Tek oyuncu: 50 bölüm, 5 şantiye.** Engelleri dinamitle patlat, düşmanları temizle, engellerden birinin altındaki çıkış kapağını bul. Her dünyanın 10. bölümü bir patron dövüşüdür; patronu yenince +1 can. Ulaştığın en yüksek bölümden **Devam** ile sürdürebilirsin. Ölünce dinamit ve menzil kalır, hız ve kask gider.
 - **Bölümler:** Ana menüdeki **Bölümler** ekranında 50 bölümün hepsinin başlangıç görünümüne bakabilirsin (← → bir bölüm, ↑ ↓ bir dünya). Enter ile o bölümü hemen oyna; buradan oynanan bölümler kayıtlı ilerlemeni değiştirmez.
 - **Kapışma:** 2–4 oyuncu, haritası istediğin dünyadan ya da karışık. Boş yuvaları bilgisayar oyuncuları doldurabilir. 3 tur alan kazanır. 90 saniye sonra alan kenarlardan daralmaya başlar.
 
-| Dünya | Ortam | Yaratıklar | Patron |
+| Dünya | Ortam | Düşmanlar | Patron |
 |---|---|---|---|
-| 1. Göçük | toprak, kaya, ahşap maden direkleri | balçık, yuvarlanan taş, köstebek | Koca Köstebek (ani hücum) |
-| 2. Yer Altı Gölü | ıslak taş, sarkıt, su birikintileri | mağara yengeci, hayalet, yuvarlanan taş | Yengeç Ana (yavrularını çağırır) |
-| 3. Kristal Mağara | mor kaya, kristaller | yarasa, köstebek, balçık | Dev Solucan (toprağı delip kovalar) |
-| 4. Mantar Ormanı | yosun, dev mantarlar, parlayan mantarlar | mantar adam, ateş böceği, yuvarlanan taş | Zıp Zıp Mantar (yere vurur) |
-| 5. Kök Katmanı | açık toprak, ağaç kökleri, çimen | hayalet, mantar adam, ateş böceği | Taş Bekçi (hepsi birden) |
+| 1. İnşaat | beton, tahta sandık, şantiye şeridi | böcek, toz bulutu, köstebek | Dev Kepçe (ani hücum) |
+| 2. Liman | rıhtım, varil, konteyner, deniz | yengeç, martı, toz bulutu | Dev Yengeç (yardımcı çağırır) |
+| 3. Maden | toprak, cevherli kaya, iksa | yarasa, köstebek, böcek | Dev Matkap (engelleri deler, kovalar) |
+| 4. Fabrika | metal ızgara, koli, makine, boru | robot, kıvılcım, toz bulutu | Pres Makinesi (yer sarsıntısı) |
+| 5. Gökdelen | gece çatısı, tuğla, çelik kiriş | martı, robot, kıvılcım | Yıkım Robotu (hepsi birden) |
 
-Hayaletler ve köstebekler toprağın içinden geçebilir. Patronlara yalnız dinamit patlaması işler. Zıp Zıp Mantar ve Taş Bekçi yere vurmadan önce zemin kırmızı yanıp söner: oradan çekil.
+Patronlara yalnız dinamit patlaması işler. Pres ve Yıkım Robotu'nun sarsıntısından önce zemin kırmızı yanıp söner: oradan çekil.
 
-**Görüntü:** Çizimler vektördür ve ekranın gerçek çözünürlüğünde çizilir; telefonda da Full HD / 4K ekranda da keskin görünür. Yatay ekranda bilgiler arenanın iki yanında, dikey ekranda üstte durur. **Tam ekran** düğmesiyle tüm ekranı kaplar.
+**Ekran:** Oyun keskin piksellerle, düz bir web oyunu olarak açılır. İstersen C tuşu ya da **Ekran** düğmesiyle **Tüplü TV** (tarama çizgileri) ya da **VCD** (soluk, taşan renkler, parazit bandı, bombeli tüp) görünümüne geçebilirsin; seçim hatırlanır.
 
-**Ödüller:** +1 dinamit · +1 menzil · hız · baret (bir kez korur).
+**Ödüller:** +1 dinamit · +1 menzil · hız · kask (bir kez korur).
 
 ## Kontroller
 
@@ -36,6 +35,7 @@ Hayaletler ve köstebekler toprağın içinden geçebilir. Patronlara yalnız di
 | Yürü | Oklar (2. oyuncu WASD) | Yön haçı |
 | Dinamit / seç | Boşluk veya Enter (2. oyuncu F) | DİNAMİT |
 | Duraklat | P veya Esc | Duraklat |
+| Ekran (temiz / tüplü TV / VCD) | C | Ekran düğmesi |
 | Ses | M | Ses düğmesi |
 | Telefonu kumanda yap | K | Telefonla oyna |
 
@@ -51,14 +51,14 @@ Bağlantı WebRTC ile doğrudan kurulur; eşleştirmeyi [PeerJS](https://peerjs.
 
 - `src/levels.js` — 50 bölümün haritaları; `tools/bolumler.py` ile üretilir (desenler ve ayarlar betikte): `python3 tools/bolumler.py`
 - `src/core.js` — oyun kuralları (çizimden bağımsız): harita, hareket, dinamit ve alev, düşmanlar, patronlar, bilgisayar oyuncusu, bölüm ve tur akışı
-- `src/sprites.js` — çizgi film tarzı vektör çizimler (kodla çizilir, ekran boyunda önbelleğe alınır)
-- `src/main.js` — ekranlar, giriş, ses (Web Audio ile sentez), yerleşim (yatay/dikey) ve çizim
+- `src/sprites.js` — piksel çizimler (16×16, kodla çizilir)
+- `src/main.js` — ekranlar, giriş, ses (Web Audio ile sentez), ekran çizimi ve isteğe bağlı tüplü TV / VCD efekti (iki geçişli WebGL)
 - `src/remote.js`, `kumanda.html` — telefon kumandaları
-- `src/vendor/` — PeerJS ve QR kod kütüphaneleri (MIT)
+- `src/vendor/` — PeerJS ve QR kod kütüphaneleri (MIT), `src/fonts/` — Press Start 2P (SIL OFL 1.1)
 - `tests/core.test.js`, `tests/levels.test.js` — kural, harita ve patron testleri: `node tests/core.test.js && node tests/levels.test.js`
 
 Yerelde denemek için depo kökünde `python3 -m http.server` çalıştırıp `http://localhost:8000` adresini aç. Ücretsiz sunucu yerine kendi PeerJS sunucunla denemek için adrese `?peer=127.0.0.1:9000` ekle (`npx peerjs --port 9000`).
 
 ## Lisans
 
-Kod MIT lisansıyla sunulmuştur (bkz. [LICENSE](LICENSE)). Kütüphaneler kendi lisanslarıyla gelir.
+Kod MIT lisansıyla sunulmuştur (bkz. [LICENSE](LICENSE)). Yazı tipi ve kütüphaneler kendi lisanslarıyla gelir.
